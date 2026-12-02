@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <form method="post" action="{{ url_for('delete') }}">
+    {% for person in people %}
+    <input type="checkbox" name="delete" value="{{ person.id }}"> {{ person.label }}<br>
+    {% endfor %}
+    <button>Delete</button>
+  </form>
+{% endblock %}

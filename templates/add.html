@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post">
+  <p>Te še ni na seznamu?</p>
+  <h2>Dodaj se!</h2>
+
+  <label>
+    Ime:
+    <br>
+    <input name="name" required>
+  </label>
+
+  <fieldset>
+    <legend>Prijatelji</legend>
+    {% for person in people %}
+    <label>
+      <input type="checkbox" name="friends" value="{{ person.id }}">
+      {{ person.label }}
+    </label>
+    {% endfor %}
+  </fieldset>
+
+  <button>Add</button>
+</form>
+{% endblock %}
